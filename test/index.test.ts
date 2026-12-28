@@ -103,6 +103,25 @@ describe("Rules", function () {
       R.register(rules);
       expect(R.activeRules).not.toEqual(R.rules);
     });
+    it.each([{}, { priority: 0 }])(
+      "should sort positive and negative priorities around %j",
+      function (middle) {
+        const rule = {
+          condition: (R: API) => R.when(true),
+          consequence: (R: API) => R.stop(),
+        };
+        const engine = new RuleEngine([
+          { ...rule, priority: 1 },
+          { ...rule, ...middle },
+          { ...rule, priority: 10 },
+          { ...rule, priority: -1 },
+        ]);
+
+        expect(engine.activeRules.map((r) => r.priority ?? 0)).toEqual([
+          10, 1, 0, -1,
+        ]);
+      }
+    );
     it("should sort the rules accroding to priority, if priority is present", function () {
       var rules = [
         {
