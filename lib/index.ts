@@ -42,13 +42,7 @@ export class RuleEngine {
         return a;
       }
     });
-    this.activeRules.sort((a, b) => {
-      if (a.priority && b.priority) {
-        return b.priority - a.priority;
-      } else {
-        return 0;
-      }
-    });
+    this.activeRules.sort((a, b) => (b.priority ?? 0) - (a.priority ?? 0));
   }
 
   execute(fact: Fact, callback: (fact: Fact) => void): void {
